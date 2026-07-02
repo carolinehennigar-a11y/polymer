@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polymer — An events studio</title>
+  <meta name="description" content="An events studio building spaces and content for serious investors." />
+
+  <!-- Archivo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --red: #ff1420;
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      min-height: 100svh;
+      font-family: "Archivo", system-ui, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100svh;
+      overflow: hidden;
+      padding: 32px;
+    }
+
+    /* Full-bleed brand graphic */
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("Assets/Background Images/ChatGPT Image Jun 30, 2026, 03_42_13 PM.png");
+      background-size: cover;
+      background-position: 50% 50%;
+      background-repeat: no-repeat;
+    }
+
+    /* Dark scrim so the wordmark stays crisp over the bright red */
+    .hero__scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 46% 42% at 50% 50%,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.55) 40%,
+        rgba(0, 0, 0, 0.18) 68%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: clamp(40px, 9vw, 72px);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .wordmark__dot {
+      display: inline-block;
+      width: 0.64em;
+      height: 0.64em;
+      margin: 0 0.04em;
+      border-radius: 50%;
+      background: var(--white);
+    }
+
+    .subhead {
+      margin: clamp(24px, 3.5vw, 34px) 0 0 0;
+      max-width: 500px;
+      font-weight: 400;
+      font-size: clamp(17px, 2.4vw, 22px);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.82);
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <h1 class="wordmark">
+        p<span class="wordmark__dot" aria-hidden="true"></span>lymer
+      </h1>
+      <p class="subhead">An events studio building spaces and content for serious investors.</p>
+    </div>
+  </main>
+</body>
+</html>
